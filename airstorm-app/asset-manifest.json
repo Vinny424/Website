@@ -1,0 +1,27 @@
+{
+  "files": {
+    "main.css": "./static/css/main.c9fa89aa.css",
+    "main.js": "./static/js/main.8c3690e2.js",
+    "static/js/480.e6c301c1.chunk.js": "./static/js/480.e6c301c1.chunk.js",
+    "static/js/425.b804a45a.chunk.js": "./static/js/425.b804a45a.chunk.js",
+    "static/js/206.1eedd79c.chunk.js": "./static/js/206.1eedd79c.chunk.js",
+    "static/media/afgsc-logo.webp": "./static/media/afgsc-logo.3cab3188f00538ac3abb.webp",
+    "static/media/settings-banner.avif": "./static/media/settings-banner.a407ad0de5887be2b734.avif",
+    "static/media/antonio.jpeg": "./static/media/antonio.15a19610772d1d75df36.jpeg",
+    "static/media/duaa.jpeg": "./static/media/duaa.8c9e87366ec385edbf6f.jpeg",
+    "static/media/joshua.jpeg": "./static/media/joshua.fa63e257fcb8a13527c2.jpeg",
+    "static/media/eliana.jpeg": "./static/media/eliana.a1f4e107325b34b56db2.jpeg",
+    "static/media/google-icon.png": "./static/media/google-icon.ecc873db57dab46855f4.png",
+    "static/media/connor.jpeg": "./static/media/connor.4f59fb07eae4974ace5e.jpeg",
+    "static/media/vincent.jpeg": "./static/media/vincent.981e847520c3b0286ac9.jpeg",
+    "static/media/stream-chat-icons.eot": "./static/media/stream-chat-icons.23ed7e178123c3011bdb.eot",
+    "static/media/stream-chat-icons.ttf": "./static/media/stream-chat-icons.f5156a7e5d2a460022d0.ttf",
+    "static/media/stream-chat-icons.woff": "./static/media/stream-chat-icons.e5d9e7208067db143a74.woff",
+    "static/media/stream-chat-icons.svg": "./static/media/stream-chat-icons.c76e825baeee72b2e71d.svg",
+    "index.html": "./index.html"
+  },
+  "entrypoints": [
+    "static/css/main.c9fa89aa.css",
+    "static/js/main.8c3690e2.js"
+  ]
+}

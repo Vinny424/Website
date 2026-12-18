@@ -1,72 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js" data-phase="dusk">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ventures · Vincent Hartline</title>
-  <meta name="description" content="Companies founded and run by Vincent Hartline in Louisiana.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ventures | Vincent Hartline</title>
+  <meta name="description" content="Companies run by Vincent Hartline in Louisiana: Assets Nexus Louisiana, ANL Property Management and Hartline’s Custom Engine.">
+  <link rel="canonical" href="https://vincenthartline.com/ventures.html">
+  <meta property="og:title" content="Ventures | Vincent Hartline">
+  <meta property="og:description" content="Companies run by Vincent Hartline in Louisiana: Assets Nexus Louisiana, ANL Property Management and Hartline’s Custom Engine.">
+  <meta property="og:url" content="https://vincenthartline.com/ventures.html">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="masthead">
-    <div class="wrap">
-      <a href="index.html" class="wordmark">Vincent Hartline</a>
-      <ul class="nav">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="experience.html">Experience</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="publications.html">Publications</a></li>
-        <li><a href="ventures.html" aria-current="page">Ventures</a></li>
-      </ul>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a href="index.html">Vincent Hartline</a>
+    <button class="menu" aria-expanded="false">Menu</button>
+    <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="experience.html">Experience</a></li><li><a href="projects.html">Projects</a></li><li><a href="publications.html">Publications</a></li><li><a href="ventures.html" aria-current="page">Ventures</a></li></ul></nav>
   </header>
-
-  <main class="wrap">
-    <section class="page-head reveal">
-      <p class="kicker">Ventures</p>
-      <h1 class="page-title">Companies I run</h1>
-      <p class="lead">Two Louisiana businesses. I handle operations, finances, and the technology behind both.</p>
+  <main id="main">
+<section class="head in" data-phase="dusk">
+      <canvas class="sky" data-sky="set" aria-hidden="true"></canvas>
+      <h1 class="big">Companies I run</h1>
+      <p class="lead">A rental business that runs on software I write, and an engine shop. Both are in Shreveport, Louisiana.</p>
     </section>
 
-    <section class="section reveal">
-      <div class="split">
-        <div>
-          <p class="kicker">Real estate</p>
-          <h2 class="section-title">Assets Nexus Louisiana LLC</h2>
-          <p style="margin-top:1rem">Owns and manages residential rental properties in Shreveport, with a focus on the Housing Choice Voucher (Section 8) program. The operating side runs on systems I built: a Palantir Foundry ontology for the portfolio and a self-hosted maintenance request pipeline for tenants.</p>
-        </div>
-        <ul class="points">
-          <li><p class="label-caps">Founded</p><p>Oct 2023</p></li>
-          <li><p class="label-caps">Market</p><p>Shreveport, Louisiana</p></li>
-          <li><p class="label-caps">Focus</p><p>Housing Choice Voucher rentals</p></li>
-        </ul>
+    <section class="sec in">
+      <h2>Rental homes</h2>
+      <p class="lead" style="margin-top:1.25rem">One company owns the homes, another manages them, and renters meet both as Peridot Assets.</p>
+      <ul class="chain">
+        <li><h3>Assets Nexus Louisiana LLC</h3><p>Owns the homes, with a focus on the Housing Choice Voucher (Section 8) program. Founded October 2023.</p></li>
+        <li><h3>ANL Property Management, LLC</h3><p>Manages them: leasing, rent and repairs, all handled in Nexus.</p></li>
+        <li><h3>Peridot Assets</h3><p>The name renters see. Available homes are posted at <a href="https://peridotassets.com" target="_blank" rel="noopener">peridotassets.com</a>.</p></li>
+      </ul>
+    </section>
+    <section class="in" data-phase="night">
+      <div class="cols" style="padding-bottom:clamp(4.5rem,11vw,9rem)">
+        <div><div class="pic"><img src="img/peridot.webp" alt="peridotassets.com: a search form beside a map with rent prices pinned on it" width="1440" height="768" loading="lazy"></div><h3 style="margin-top:1.1rem">The front door</h3><p class="soft" style="margin-top:.25rem">Renters search, tour and apply at peridotassets.com.</p><div class="acts"><a class="btn" href="https://peridotassets.com/homes/" target="_blank" rel="noopener">See homes for rent</a></div></div>
+        <div><div class="pic duo"><img src="img/nexus-unit.webp" alt="Nexus Property Management: a unit page with its lease, rent and a chart of actual rent against market rent, using made-up data" width="1280" height="900" loading="lazy"><img src="img/nexus-phone.webp" alt="The same unit page on a phone" width="390" height="900" loading="lazy" class="phone"></div><h3 style="margin-top:1.1rem">The back office</h3><p class="soft" style="margin-top:.25rem">Nexus Property Management, which I build, holds the listings, leases and repairs behind it.</p><div class="acts"><a class="btn" href="projects.html#nexus">More about Nexus</a></div></div>
       </div>
     </section>
-
-    <section class="section reveal">
-      <div class="split">
-        <div>
-          <p class="kicker">Automotive</p>
-          <h2 class="section-title">Hartline&rsquo;s Custom Engine LLC</h2>
-          <p style="margin-top:1rem">High-performance engine work and small engine repair in Shreveport. I set the company up end to end: the website, domain and DNS, accounting, and invoicing.</p>
+    <section class="sec in" id="engines" data-phase="dusk">
+      <div class="cols l">
+        <h2>Engines</h2>
+        <div class="prose">
+          <h3>Hartline’s Custom Engine LLC</h3>
+          <p>High-performance engine work and small engine repair. I set the company up end to end: the website, domain and DNS, accounting, and invoicing.</p>
+          <dl class="facts"><dt>Founded</dt><dd>October 2022</dd><dt>Services</dt><dd>Performance builds, small engine repair</dd></dl>
         </div>
-        <ul class="points">
-          <li><p class="label-caps">Founded</p><p>Oct 2022</p></li>
-          <li><p class="label-caps">Market</p><p>Shreveport, Louisiana</p></li>
-          <li><p class="label-caps">Services</p><p>Performance builds, small engine repair</p></li>
-        </ul>
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="wrap small">
-      <span>&copy; <span id="year">2026</span> Vincent Hartline</span>
-      <a href="mailto:vhartline03@gmail.com">vhartline03@gmail.com</a>
-    </div>
+  <footer class="foot in">
+    <span>&copy; <span class="year">2026</span> Vincent Hartline, Shreveport, Louisiana</span>
+    <button class="motion">Pause animation</button>
+    <a href="mailto:vhartline03@gmail.com">vhartline03@gmail.com</a>
   </footer>
   <script src="site.js"></script>
 </body>

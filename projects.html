@@ -1,157 +1,80 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js" data-phase="dusk">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects · Vincent Hartline</title>
-  <meta name="description" content="Software and data projects by Vincent Hartline, including Palantir Foundry work.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Projects | Vincent Hartline</title>
+  <meta name="description" content="Software, hardware and research projects by Vincent Hartline, including Nexus Property Management, ArvFinder and Project AirStorm.">
+  <link rel="canonical" href="https://vincenthartline.com/projects.html">
+  <meta property="og:title" content="Projects | Vincent Hartline">
+  <meta property="og:description" content="Software, hardware and research projects by Vincent Hartline, including Nexus Property Management, ArvFinder and Project AirStorm.">
+  <meta property="og:url" content="https://vincenthartline.com/projects.html">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="masthead">
-    <div class="wrap">
-      <a href="index.html" class="wordmark">Vincent Hartline</a>
-      <ul class="nav">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="experience.html">Experience</a></li>
-        <li><a href="projects.html" aria-current="page">Projects</a></li>
-        <li><a href="publications.html">Publications</a></li>
-        <li><a href="ventures.html">Ventures</a></li>
-      </ul>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a href="index.html">Vincent Hartline</a>
+    <button class="menu" aria-expanded="false">Menu</button>
+    <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="experience.html">Experience</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="publications.html">Publications</a></li><li><a href="ventures.html">Ventures</a></li></ul></nav>
   </header>
-
-  <main class="wrap">
-    <section class="page-head reveal">
-      <p class="kicker">Projects</p>
-      <h1 class="page-title">Things I have built</h1>
-      <p class="lead">Products, research tools, and data platforms. Most run on servers I host myself. Source is on <a href="https://github.com/Vinny424" target="_blank" rel="noopener">GitHub</a> where it can be shared.</p>
+  <main id="main">
+<section class="head in" data-phase="dusk">
+      <canvas class="sky" data-sky="set" aria-hidden="true"></canvas>
+      <h1 class="big">Things I build</h1>
+      <p class="lead">Software, hardware and research. Most of it runs on servers I host myself. Source is on <a href="https://github.com/Vinny424" target="_blank" rel="noopener">GitHub</a> where it can be shared.</p>
     </section>
 
-    <section class="section reveal">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Software products</p>
-          <h2 class="section-title">Products</h2>
-        </div>
-      </div>
-      <div class="grid-2">
-        <article class="panel card">
-          <span class="badge" style="align-self:flex-start">Early release</span>
-          <h3 class="card-title">ArvFinder</h3>
-          <p class="meta">Real estate analytics &middot; <a href="https://arvfinder.com" target="_blank" rel="noopener">arvfinder.com</a></p>
-          <p>Pre-purchase reports for any US address: after-repair value, rent, and debt-service coverage, packaged as bank-ready reports for DSCR loans. Every figure shows its source and date, and each report gets a permanent number so a copy can be verified later.</p>
-          <div class="tags foot">
-            <span class="tag">Go</span><span class="tag">SvelteKit</span><span class="tag">Postgres</span><span class="tag">Keycloak SSO</span>
-          </div>
-        </article>
-        <article class="panel card">
-          <span class="badge" style="align-self:flex-start">In development</span>
-          <h3 class="card-title">HartlineCPA</h3>
-          <p class="meta">Accounting software &middot; <a href="https://hartlinecpa.com" target="_blank" rel="noopener">hartlinecpa.com</a></p>
-          <p>Multi-tenant software for accounting firms. Each firm gets its own account with practice management on one side and client bookkeeping on the other.</p>
-          <div class="tags foot">
-            <span class="tag">Multi-tenant</span><span class="tag">Practice management</span><span class="tag">Bookkeeping</span>
-          </div>
-        </article>
-        <article class="panel card">
-          <span class="badge" style="align-self:flex-start">In development</span>
-          <h3 class="card-title">Nexus Property Management</h3>
-          <p class="meta">Property management platform</p>
-          <p>A property management platform with separate views for managers, contractors, and tenants, plus native iOS and Android apps. Covers tenant onboarding with lease signing, rent payment, and contractor task assignment. Assets Nexus is the first organization on it.</p>
-          <div class="tags foot">
-            <span class="tag">Role-based views</span><span class="tag">iOS</span><span class="tag">Android</span>
-          </div>
-        </article>
-        <article class="panel card">
-          <span class="badge" style="align-self:flex-start">In development</span>
-          <h3 class="card-title">Chair 7 Backup</h3>
-          <p class="meta">Backup software</p>
-          <p>A backup agent for macOS, Linux, and Windows that runs on customers&rsquo; own machines, managed from a hosted control plane.</p>
-          <div class="tags foot">
-            <span class="tag">macOS</span><span class="tag">Linux</span><span class="tag">Windows</span><span class="tag">Agent</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section reveal">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Research and learning</p>
-          <h2 class="section-title">Tools for study</h2>
-        </div>
-      </div>
-      <div class="grid-2">
-        <article class="panel card">
-          <span class="badge" style="align-self:flex-start">Planned</span>
-          <h3 class="card-title">Sindri</h3>
-          <p class="meta">Literature screening</p>
-          <p>Start from a few seed papers, find every work that cites them, have AI screen the abstracts against your inclusion and exclusion criteria, and export the results as a CSV.</p>
-          <div class="tags foot">
-            <span class="tag">OpenAlex</span><span class="tag">Postgres</span><span class="tag">LLM screening</span>
-          </div>
-        </article>
-        <article class="panel card">
-          <h3 class="card-title">Pre-med study game</h3>
-          <p class="meta">Education</p>
-          <p>An MCAT and pre-med study game for students, with an API that lets teachers build on the same question content.</p>
-          <div class="tags foot">
-            <span class="tag">Game</span><span class="tag">Teacher API</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section reveal">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Palantir Foundry</p>
-          <h2 class="section-title">Foundry work</h2>
-        </div>
-        <span class="small">Foundry &amp; AIP Builder Foundations certified</span>
-      </div>
-      <div class="grid-2">
-        <article class="panel card">
-          <span class="badge" style="align-self:flex-start">Active</span>
-          <h3 class="card-title">Real estate management ontology</h3>
-          <p class="meta">Assets Nexus &middot; Palantir Foundry</p>
-          <p>An ontology that models properties, units, tenants, and leases for a residential portfolio, with rent benchmarks pulled in from HUD Fair Market Rents and the RentCast API.</p>
-          <div class="tags foot">
-            <span class="tag">Ontology</span><span class="tag">Pipeline Builder</span><span class="tag">HUD FMR</span><span class="tag">RentCast API</span>
-          </div>
-        </article>
-        <article class="panel card" style="border-style:dashed">
-          <h3 class="card-title" style="color:var(--muted)">More to come</h3>
-          <p>Most of my Foundry work is for a defense customer and cannot be shown here. Personal builds will be added as they are finished.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section reveal">
-      <div class="split">
-        <div>
-          <p class="kicker">Government work</p>
-          <h2 class="section-title">Project AirStorm</h2>
-          <p style="margin-top:1rem">Weather visualization for Air Force Global Strike Command using GraphCast for 16-day forecasts, with a method for comparing its accuracy against operational models. Built with LSU Shreveport and the Cyber Innovation Center.</p>
-        </div>
-        <ul class="points">
-          <li><p class="label-caps">Period</p><p>Sep 2024 &ndash; May 2025</p></li>
-          <li><p class="label-caps">Stack</p><p>React, Flask, Docker, AWS</p></li>
-          <li><p class="label-caps">Press</p><p><a href="index.html#press">Seven articles and interviews</a></p></li>
-        </ul>
-      </div>
+    <section class="in" data-phase="night" aria-label="Projects">
+      <div class="filter" role="group" aria-label="Filter projects"><button data-f="all" aria-pressed="true">All</button><button data-f="property" aria-pressed="false">Property</button><button data-f="software" aria-pressed="false">Software</button><button data-f="hardware" aria-pressed="false">Hardware</button><button data-f="research" aria-pressed="false">Research</button></div>
+      <ul class="wall">
+      <li id="nexus" class="w12" data-tags="property software">
+        <button class="tile" aria-haspopup="dialog"><div class="pic duo"><img src="img/nexus-unit.webp" alt="Nexus Property Management: a unit page with its lease, rent and a chart of actual rent against market rent, using made-up data" width="1280" height="900" loading="lazy"><img src="img/nexus-phone.webp" alt="The same unit page on a phone" width="390" height="900" loading="lazy" class="phone"></div><h3><span class="t">Nexus Property Management</span> <span class="state">in use, still growing</span></h3><p class="soft">One system for managers, contractors and tenants.</p></button>
+        <div class="more prose"><p>Property management software I’m building to compete with the large platforms. Managers, contractors and tenants each get their own view of the same records. My own rental company is the first organization on it, and the homes it lists publish straight to peridotassets.com.</p><p>Values, rents and property conditions are dated and never overwritten, so any figure can be traced back to when it was recorded and where it came from. Phone apps for iOS and Android are in development.</p><dl class="facts"><dt>Stack</dt><dd>TypeScript, React, Fastify, Postgres with row-level security, React Native</dd><dt>Runs on</dt><dd>A server I host myself</dd><dt>Pictured</dt><dd>Fictional sample data</dd></dl>
+          <!-- When the public demo is up, add: <div class="acts"><a class="btn" href="https://DEMO-ADDRESS">Try the demo</a></div> --><div class="shots"><img src="img/nexus-unit-dark.webp" alt="The unit page in dark mode" width="1280" height="900" loading="lazy"></div></div>
+      </li>
+      <li id="peridot" class="w7" data-tags="property software">
+        <button class="tile" aria-haspopup="dialog"><div class="pic"><img src="img/peridot.webp" alt="peridotassets.com: a search form beside a map with rent prices pinned on it" width="1440" height="768" loading="lazy"></div><h3><span class="t">Peridot Assets</span> <span class="state">live</span></h3><p class="soft">Homes for rent, searchable by price, bedrooms and pets.</p></button>
+        <div class="more prose"><p>The public face of my rental company. Renters search a live map, open a home and apply online. Each listing comes from Nexus, and the site keeps showing the last published homes even if the Nexus server is down.</p><dl class="facts"><dt>Stack</dt><dd>Astro, TypeScript, Cloudflare</dd><dt>For</dt><dd>ANL Property Management, LLC</dd></dl><div class="acts"><a class="btn" href="https://peridotassets.com" target="_blank" rel="noopener">Visit peridotassets.com</a></div></div>
+      </li>
+      <li id="seeitcoming" class="w5" data-tags="software">
+        <button class="tile" aria-haspopup="dialog"><div class="pic"><img src="img/seeitcoming.webp" alt="seeitcoming.com: the book Lines from a Country Judge beside its title" width="1372" height="867" loading="lazy"></div><h3><span class="t">See It Coming</span> <span class="state">live</span></h3><p class="soft">A storefront for Judge Joe Bleich’s first book.</p></button>
+        <div class="more prose"><p>I built the site for <cite>Lines from a Country Judge: Didn’t See That Coming</cite> by Joe Bleich, a former prosecutor, legislator and judge from rural Louisiana. Readers can look inside the book, read reviews and order a paperback or hardcover. The publisher, Claitor’s, fills the orders.</p><dl class="facts"><dt>Stack</dt><dd>Static HTML, Shopify checkout, Cloudflare Pages</dd><dt>Artwork</dt><dd>Cover and sketches by Pam Gale Hallman, Micah Anderson and Raven Kirk</dd></dl><div class="acts"><a class="btn" href="https://seeitcoming.com" target="_blank" rel="noopener">Visit seeitcoming.com</a></div></div>
+      </li>
+      <li id="arvfinder" class="w5" data-tags="property software">
+        <button class="tile" aria-haspopup="dialog"><div class="pic"><img src="img/arvfinder.webp" alt="arvfinder.com: Know the numbers before you make the offer" width="1372" height="799" loading="lazy"></div><h3><span class="t">ArvFinder</span> <span class="state">early release</span></h3><p class="soft">Know what a property is worth before you make the offer.</p></button>
+        <div class="more prose"><p>Pre-purchase reports for any US address: value, rent and debt-service coverage, packaged for lenders. Every figure shows its source and date. When a figure can’t be supported, the report says so and gives the reason. Each report gets a permanent number, so a copy can be checked later.</p><dl class="facts"><dt>Stack</dt><dd>Go, SvelteKit, Postgres, Keycloak</dd><dt>Run by</dt><dd>Assets Nexus Louisiana, LLC</dd></dl><div class="acts"><a class="btn" href="https://arvfinder.com" target="_blank" rel="noopener">Visit arvfinder.com</a></div><div class="shots"><img src="img/arv-how.webp" alt="How ArvFinder works: search, underwrite, issue the report" width="1300" height="867" loading="lazy"></div></div>
+      </li>
+      <li id="glasses" class="w7" data-tags="hardware">
+        <button class="tile" aria-haspopup="dialog"><div class="pic spin"><img src="img/glasses.webp" alt="" width="1120" height="700" loading="lazy"><video class="spinv" src="img/glasses-spin.mp4" muted loop playsinline preload="none" aria-label="The camera glasses turning on the spot. Drag to turn them."></video></div><h3><span class="t">Camera glasses</span> <span class="state">version 4</span></h3><p class="soft">A pair of reading glasses with a camera and a computer inside.</p></button>
+        <div class="more prose"><p>This is the working model. Drag it to turn it around.</p><p>A 3D-printed frame that carries a small camera and an ESP32-S3 board, and still looks like a pair of glasses. The frame is a parametric OpenSCAD model, so lens size, bridge and arm thickness can all change without redrawing it. Power and signal wires cross each hinge through a brass tube.</p><dl class="facts"><dt>Parts</dt><dd>ESP32-S3, OV5640 camera, speaker, lithium battery</dd><dt>Pictured</dt><dd>Version 4 of the frame</dd></dl><div class="acts"><button class="btn fold">Fold the arms</button></div></div>
+      </li>
+      <li id="airstorm" class="w7" data-tags="research software">
+        <button class="tile" aria-haspopup="dialog"><div class="pic"><img src="img/airstorm.webp" alt="The AirStorm dashboard: three test sites above a 16-day forecast chart" width="1440" height="900" loading="lazy"></div><h3><span class="t">Project AirStorm</span> <span class="state">demo</span></h3><p class="soft">Sixteen-day weather forecasts, built for Air Force Global Strike Command.</p></button>
+        <div class="more prose"><p>A weather application that put Google DeepMind’s GraphCast model beside the standard forecast models and scored them against what happened. I was a full-stack developer on a student team at LSU Shreveport, working with the Cyber Innovation Center, from September 2024 to May 2025.</p><p>The demo is the original interface, unchanged, running on made-up data.</p><dl class="facts"><dt>Original stack</dt><dd>React, Flask, Docker, AWS</dd><dt>Press</dt><dd><a href="index.html#press">Seven articles and interviews</a></dd></dl><div class="acts"><a class="btn" href="airstorm.html">Open the demo</a></div></div>
+      </li>
+      <li id="hartlinecpa" class="w5" data-tags="software">
+        <button class="tile" aria-haspopup="dialog"><div class="pic"><img src="img/hartlinecpa.webp" alt="HartlineCPA dashboard with made-up clients: engagement status and a list of clients that need attention" width="1340" height="840" loading="lazy"></div><h3><span class="t">HartlineCPA</span> <span class="state">in development</span></h3><p class="soft">Accounting software for firms and their clients.</p></button>
+        <div class="more prose"><p>Each accounting firm gets its own account, with practice management on one side and client bookkeeping on the other.</p><dl class="facts"><dt>Pictured</dt><dd>A development build with made-up clients</dd></dl><div class="shots"><img src="img/hartlinecpa-books.webp" alt="A trial balance for a made-up roofing company" width="1340" height="983" loading="lazy"></div></div>
+      </li>
+      <li id="detector" class="w5" data-tags="hardware">
+        <button class="tile" aria-haspopup="dialog"><div class="pic"><canvas data-art="radar" role="img" aria-label="Drawing of a radar sweep picking out three moving people"></canvas></div><h3><span class="t">Life signs detector</span> <span class="state">being built</span></h3><p class="soft">A Stargate Atlantis prop, rebuilt so that it works.</p></button>
+        <div class="more prose"><p>The handheld scanner from Stargate Atlantis shows people as dots on a screen. I’m building one that does it for real. A small millimeter-wave radar tracks up to three people at once, and a touchscreen shows where they are.</p><p>The shell is designed around the actual parts and checked for collisions before anything gets printed.</p><dl class="facts"><dt>Parts</dt><dd>24 GHz radar module, ESP32-S3 touchscreen, two lithium cells, speaker</dd><dt>Pictured</dt><dd>An illustration of the radar, and a render of the inside from my CAD model</dd></dl><div class="shots"><img class="plain" src="img/detector-inside.webp" alt="The open shell, showing the radar at the top, the screen board, two batteries and the speaker" loading="lazy" width="849" height="860"></div></div>
+      </li>
+      <li id="eegility" class="w7" data-tags="research software">
+        <button class="tile" aria-haspopup="dialog"><div class="pic spin" style="background:#ffbe6b"><img src="img/headset.webp" alt="" width="1120" height="700" loading="lazy"><video class="spinv" src="img/headset-spin.mp4" muted loop playsinline preload="none" aria-label="An OpenBCI headset with eight electrodes, turning on the spot. Drag to turn it."></video></div><h3><span class="t">EEGility</span> <span class="state">in development</span></h3><p class="soft">Brainwave recordings, organized and ready to analyze.</p></button>
+        <div class="more prose"><p>A platform for storing, browsing and processing EEG recordings in the BIDS research format. It reads the common file types, including EDF, BDF, BrainVision and EEGLAB. The goal is for it to work with any headset that has eight or more channels.</p><dl class="facts"><dt>Stack</dt><dd>React, TypeScript, MNE-Python</dd><dt>Source</dt><dd><a href="https://github.com/Vinny424/Eegility" target="_blank" rel="noopener">GitHub</a>, MIT license</dd><dt>Pictured</dt><dd>OpenBCI’s Ultracortex Mark IV, a separate open-source headset, rendered from its <a href="https://github.com/OpenBCI/Ultracortex" target="_blank" rel="noopener">published files</a> (GPLv3)</dd></dl><div class="shots"><img src="img/eegility.webp" alt="The EEGility dashboard filled with sample numbers" width="1440" height="466" loading="lazy"><p class="soft">The dashboard, with placeholder numbers.</p></div></div>
+      </li>
+      </ul>
+      <div class="sec alsobox"><h2 style="margin-bottom:2.5rem">More projects</h2><ul class="rows also"><li id="ontology" data-tags="property research"><h3>Real estate ontology <span class="soft" style="font-weight:500">active</span></h3><p class="soft">Properties, units, tenants and leases modeled as connected objects in Palantir Foundry, with rent benchmarks from HUD Fair Market Rents and the RentCast API. Most of my other Foundry work is for a defense customer and can’t be shown.</p></li><li id="chair7" data-tags="software"><h3>Chair 7 Backup <span class="soft" style="font-weight:500">in development</span></h3><p class="soft">A backup agent for macOS, Linux and Windows that runs on customers’ own machines and is managed from a hosted control plane.</p></li><li id="sindri" data-tags="research software"><h3>Sindri <span class="soft" style="font-weight:500">planned</span></h3><p class="soft">Start from a few seed papers. Sindri finds every work that cites them, has AI screen the abstracts against your criteria, and exports the results as a CSV.</p></li><li id="premed" data-tags="software"><h3>Pre-med study game <span class="soft" style="font-weight:500">in development</span></h3><p class="soft">A study game for MCAT and pre-med students, with an API that lets teachers build on the same questions.</p></li></ul></div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="wrap small">
-      <span>&copy; <span id="year">2026</span> Vincent Hartline</span>
-      <a href="mailto:vhartline03@gmail.com">vhartline03@gmail.com</a>
-    </div>
+  <footer class="foot in">
+    <span>&copy; <span class="year">2026</span> Vincent Hartline, Shreveport, Louisiana</span>
+    <button class="motion">Pause animation</button>
+    <a href="mailto:vhartline03@gmail.com">vhartline03@gmail.com</a>
   </footer>
   <script src="site.js"></script>
 </body>

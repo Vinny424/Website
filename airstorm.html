@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-phase="dusk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Project AirStorm demo | Vincent Hartline</title>
+  <meta name="description" content="The original Project AirStorm interface, running on made-up data.">
+  <link rel="canonical" href="https://vincenthartline.com/airstorm.html">
+  <meta property="og:title" content="Project AirStorm demo | Vincent Hartline">
+  <meta property="og:description" content="The original Project AirStorm interface, running on made-up data.">
+  <meta property="og:url" content="https://vincenthartline.com/airstorm.html">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a href="index.html">Vincent Hartline</a>
+    <button class="menu" aria-expanded="false">Menu</button>
+    <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="experience.html">Experience</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="publications.html">Publications</a></li><li><a href="ventures.html">Ventures</a></li></ul></nav>
+  </header>
+  <main id="main">
+<section class="head in" data-phase="dusk">
+      <canvas class="sky" data-sky="set" aria-hidden="true"></canvas>
+      <h1 class="big">Project AirStorm</h1>
+      <p class="lead">The weather application our student team built for Air Force Global Strike Command, running here on made-up data.</p>
+    </section>
+
+    <section class="in" style="padding-top:2.5rem">
+      <div class="demo-bar"><p><strong>Demonstration data only.</strong> Every site, forecast, alert, chart and message below is invented.</p>
+        <div><button class="again">Restart the demo</button> <a href="airstorm-app/index.html" target="_blank" rel="noopener">Open full size</a></div></div>
+      <div class="demo-nav" role="group" aria-label="Screens"><button data-go="/dashboard">Dashboard</button><button data-go="/maps">Maps</button><button data-go="/alerts">Alerts</button><button data-go="/analysis">Analysis</button><button data-go="/forecasts">Forecasts</button><button data-go="/charts">Charts</button><button data-go="/chat">Chat</button><button data-go="/about">About</button></div>
+      <iframe class="demo" src="airstorm-app/index.html" title="Project AirStorm demo" loading="lazy"></iframe>
+    </section>
+    <section class="sec in">
+      <div class="cols">
+        <div class="prose"><h2>About this demo</h2>
+          <p>This is the original interface with its code unchanged. The live system ran on paid weather services and was built for a military customer, so this copy replaces everything behind the screen: sign-in, maps, chat and weather all come from generated data inside your browser.</p>
+          <p>The forecasts and model scores show how the tool works. They say nothing about real weather or how accurate any model is.</p></div>
+        <div class="prose"><h2>The original</h2>
+          <p>Six of us built it at LSU Shreveport with the Cyber Innovation Center, from September 2024 to May 2025. It used Google DeepMind’s GraphCast model for 16-day forecasts and compared them with the standard numerical models.</p>
+          <p class="soft">React, Flask, Docker and AWS.</p>
+          <div class="acts"><a class="btn" href="index.html#press">Read the press coverage</a><a href="https://github.com/Project-AirStorm" target="_blank" rel="noopener">Team source on GitHub</a></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot in">
+    <span>&copy; <span class="year">2026</span> Vincent Hartline, Shreveport, Louisiana</span>
+    <button class="motion">Pause animation</button>
+    <a href="mailto:vhartline03@gmail.com">vhartline03@gmail.com</a>
+  </footer>
+  <script src="site.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
