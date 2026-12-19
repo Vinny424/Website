@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-phase="dusk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EEGility demo | Vincent Hartline</title>
+  <meta name="description" content="A stripped-down copy of EEGility, running on four real public EEG recordings.">
+  <link rel="canonical" href="https://vincenthartline.com/eegility.html">
+  <meta property="og:title" content="EEGility demo | Vincent Hartline">
+  <meta property="og:description" content="A stripped-down copy of EEGility, running on four real public EEG recordings.">
+  <meta property="og:url" content="https://vincenthartline.com/eegility.html">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a href="index.html">Vincent Hartline</a>
+    <button class="menu" aria-expanded="false">Menu</button>
+    <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="experience.html">Experience</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="publications.html">Publications</a></li><li><a href="ventures.html">Ventures</a></li></ul></nav>
+  </header>
+  <main id="main">
+<section class="head in" data-phase="dusk">
+      <canvas class="sky" data-sky="set" aria-hidden="true"></canvas>
+      <h1 class="big">EEGility</h1>
+      <p class="lead">Upload a few minutes of brainwaves and see how far each number can be trusted. This is a stripped-down copy running in your browser.</p>
+      <div class="acts"><a class="btn" href="https://eegility.com" target="_blank" rel="noopener">Open the full site, eegility.com</a></div>
+    </section>
+
+    <section class="in" style="padding-top:2.5rem">
+      <div class="demo-bar"><p><strong>Stripped-down demo.</strong> Four public recordings. No accounts, uploads, sharing or live analysis.</p>
+        <div><button class="again">Restart the demo</button> <a href="eegility-app/index.html" target="_blank" rel="noopener">Open full size</a> <a href="https://eegility.com" target="_blank" rel="noopener">Full version</a></div></div>
+      <div class="demo-nav" role="group" aria-label="Screens"><button data-go="/dashboard">Dashboard</button><button data-go="/eeg/ds004902.sub-10.ses-1.eyesclosed">A recording</button><button data-go="/browse">Recordings</button><button data-go="/research">Research</button></div>
+      <iframe class="demo" src="eegility-app/index.html" title="EEGility demo" loading="lazy"></iframe>
+    </section>
+    <section class="sec in">
+      <div class="cols">
+        <div class="prose"><h2>What is real here</h2>
+          <p>The brainwaves are real: four five-minute recordings from a <a href="https://openneuro.org/datasets/ds004902" target="_blank" rel="noopener">public sleep study on OpenNeuro</a> (Xiang and colleagues, CC0), cut down to eight channels. The measurements and ranges were worked out by the full system and saved with the demo. The upload dates are made up.</p>
+          <p>Open a recording and choose “What it can tell you” to see the point of it.</p></div>
+        <div class="prose"><h2>What the full version adds</h2>
+          <p>Accounts, uploads from any headset with eight or more channels, sharing, every channel of a recording, and analysis as you add files. Accounts are by invitation for now. The public recordings and research pages are open to everyone.</p>
+          <p class="soft">React, TypeScript, ASP.NET Core, MongoDB, and Python with MNE. Research software, not a medical device.</p>
+          <div class="acts"><a class="btn" href="https://eegility.com" target="_blank" rel="noopener">eegility.com</a><a href="mailto:vincent@peridotassets.com?subject=EEGility%20access">Ask for an account</a></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot in">
+    <span>&copy; <span class="year">2026</span> Vincent Hartline, Shreveport, Louisiana</span>
+    <button class="motion">Pause animation</button>
+    <a href="mailto:vincent@peridotassets.com">vincent@peridotassets.com</a>
+  </footer>
+  <script src="site.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

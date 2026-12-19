@@ -1,0 +1,1 @@
+import{q as u,v as m,w as p,X as l,j as f,c as I}from"./index-BYJjAmeN.js";import{a as x}from"./use-form-control-DCviFQS6.js";const a=u(function(s,n){const{htmlSize:o,...t}=s,e=m("Input",t),i=p(t),r=x(i),c=l("chakra-input",s.className);return f.jsx(I.input,{size:o,...r,__css:e.field,ref:n,className:c})});a.displayName="Input";a.id="Input";export{a as I};
