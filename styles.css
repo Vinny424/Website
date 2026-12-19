@@ -102,11 +102,8 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.12; letter-spacing:
 .pic > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .spin video { cursor: grab; touch-action: pan-y; }
 .spin video:active { cursor: grabbing; }
-.spin .spinv, .spin .foldv { opacity: 0; }
-.spin.ready .spinv, .spin.folded .foldv { opacity: 1; }
-.spin.folded .spinv { opacity: 0; }
-.foldv { pointer-events: none; }
-.no-js .fold { display: none; }
+.spin .spinv { opacity: 0; }
+.spin.ready .spinv { opacity: 1; }
 
 /* Facts and lists */
 .also p { max-width: 40em; margin-top: .25rem; }
@@ -138,7 +135,8 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.12; letter-spacing:
 @media (min-width: 820px) {
   .wall { grid-template-columns: repeat(12, 1fr); }
   .wall > li { grid-column: span 6; }
-  .wall .w12 { grid-column: span 12; } .wall .w7 { grid-column: span 7; } .wall .w5 { grid-column: span 5; }
+  .wall .w12 { grid-column: span 12; } .wall .w7 { grid-column: span 7; } .wall .w5 { grid-column: span 5; } .wall .w4 { grid-column: span 4; }
+  .wall .w4 .pic { aspect-ratio: 4 / 3; } .wall .w4 .spin > * { object-position: center; }
   .wall .w12 .pic { aspect-ratio: 21 / 10; }
   .wall .w7 .pic { aspect-ratio: auto; height: clamp(18rem, 34vw, 34rem); } .wall .w5 .pic { aspect-ratio: auto; height: clamp(18rem, 34vw, 34rem); }
   .wall.few > li { grid-column: span 6; } .wall.few .pic { aspect-ratio: 16 / 10 !important; height: auto !important; }

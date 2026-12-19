@@ -132,12 +132,12 @@
     }
   };
 
-  /* ---------- camera glasses: a rendered turntable. It plays by itself; dragging scrubs it. ---------- */
+  /* ---------- a rendered turntable. It plays by itself; dragging scrubs it. ---------- */
   var vids = [];
   var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { vids.forEach(function (o) { if (o.el === e.target) { o.on = e.isIntersecting; o.run(); } }); }); });
   function turntable(v) {
     var held = false, x0 = 0, at = 0, moved = 0, want = null, box = v.parentElement, dlgBox = v.closest('dialog');
-    var o = { el: v, on: false, run: function () { if (o.on && !held && !still() && !box.classList.contains('folded')) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); } };
+    var o = { el: v, on: false, run: function () { if (o.on && !held && !still()) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); } };
     var seek = function () { if (want != null && !v.seeking && v.readyState > 0) { v.currentTime = want; want = null; } };
     var ready = function () { box.classList.add('ready'); };
     vids.push(o); vio.observe(v); v.muted = true;
@@ -149,13 +149,6 @@
     if (!dlgBox) return;
     v.tabIndex = 0;
     v.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? .5 : e.key === 'ArrowLeft' ? -.5 : 0; if (!d) return; e.preventDefault(); v.pause(); if (!v.readyState) v.load(); var D = v.duration || 14; want = (v.currentTime + d + D) % D; seek(); });
-    var fb = dlgBox.querySelector('.fold'); if (!fb) return; var f = document.createElement('video');
-    f.muted = true; f.playsInline = true; f.className = 'foldv'; f.preload = 'none'; f.src = 'img/glasses-fold.mp4'; box.appendChild(f);
-    fb.addEventListener('click', function () {
-      if (box.classList.contains('folded')) { box.classList.remove('folded'); fb.textContent = 'Fold the arms'; o.run(); return; }
-      fb.textContent = 'Open the arms'; dlgBox.scrollTo({ top: 0, behavior: still() ? 'auto' : 'smooth' }); f.currentTime = 0;
-      f.play().then(function () { box.classList.add('folded'); if (mqStill.matches) f.currentTime = f.duration; o.run(); }).catch(function () {});
-    });
   }
   function arts(c) { $('canvas[data-art]', c).forEach(function (el) { scene(el, ART[el.dataset.art]); }); $('video.spinv', c).forEach(turntable); }
   arts(document);
