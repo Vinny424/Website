@@ -136,7 +136,7 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.12; letter-spacing:
   .wall { grid-template-columns: repeat(12, 1fr); }
   .wall > li { grid-column: span 6; }
   .wall .w12 { grid-column: span 12; } .wall .w7 { grid-column: span 7; } .wall .w5 { grid-column: span 5; } .wall .w4 { grid-column: span 4; }
-  .wall .w4 .pic { aspect-ratio: 4 / 3; } .wall .w4 .spin > * { object-position: center; }
+  .wall .w4 .pic { aspect-ratio: 4 / 3; } .wall .w4 .spin > * { object-position: center; } .wall .w5 .spin > * { object-fit: contain; object-position: center; }
   .wall .w12 .pic { aspect-ratio: 21 / 10; }
   .wall .w7 .pic { aspect-ratio: auto; height: clamp(18rem, 34vw, 34rem); } .wall .w5 .pic { aspect-ratio: auto; height: clamp(18rem, 34vw, 34rem); }
   .wall.few > li { grid-column: span 6; } .wall.few .pic { aspect-ratio: 16 / 10 !important; height: auto !important; }
