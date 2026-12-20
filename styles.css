@@ -161,6 +161,7 @@ dialog .close { position: sticky; top: 0; float: right; z-index: 3; background: 
 dialog .shots img { width: 100%; height: auto; }
 dialog .shots .plain { background: #fff; padding: 1.5rem; max-height: 34rem; object-fit: contain; }
 dialog .shots { display: grid; gap: 1rem; margin-top: 2rem; }
+.shots .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 46rem; }
 ::view-transition-group(shot) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 
 /* Ventures: who does what */
