@@ -102,9 +102,9 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.12; letter-spacing:
 .rig > img { inset: 9% -4% auto auto; width: 80%; height: auto; }
 .rig3d { position: absolute; left: 0; bottom: -2%; width: 58%; aspect-ratio: 6 / 5; }
 .rig3d > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.rig3d canvas { opacity: 0; cursor: grab; touch-action: pan-y; }
-.rig3d canvas:active { cursor: grabbing; }
-.rig.ready canvas { opacity: 1; }
+.rig3d canvas { opacity: 0; }
+.rig.ready canvas { opacity: 1; cursor: grab; touch-action: pan-y; }
+.rig.ready canvas:active { cursor: grabbing; }
 .rig.ready .rig3d > img { opacity: 0; }
 
 .spin { background: #cdbbf2; }

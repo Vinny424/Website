@@ -199,7 +199,10 @@
     function load() {
       if (H3) return;
       if (!window.DecompressionStream) return;
-      H3 = fetch('img/headset.bin.gz').then(function (r) { if (!r.ok) throw 0; return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(build).catch(function () {});
+      H3 = fetch('img/headset.bin.gz').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) {
+        var m = new Uint8Array(b, 0, 2); /* some hosts unpack .gz on the way */
+        return m[0] === 31 && m[1] === 139 ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b;
+      }).then(build).catch(function () {});
     }
     new IntersectionObserver(function (es) { if (es[0].isIntersecting) load(); }, { rootMargin: '600px 1200px' }).observe(box);
     new IntersectionObserver(function (es) { on = es[0].isIntersecting; last = performance.now(); wake(); }).observe(cv);
