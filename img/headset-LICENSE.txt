@@ -1,0 +1,3 @@
+headset.bin.gz, headset-cut.webp, headset.webp and headset-spin.mp4 are made from OpenBCI's Ultracortex Mark IV
+design files (https://github.com/OpenBCI/Ultracortex), licensed under GPLv3: https://www.gnu.org/licenses/gpl-3.0.html
+Changes (December 2026): three parts combined, eight electrodes placed, meshes simplified and recoloured.

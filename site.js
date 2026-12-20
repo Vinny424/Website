@@ -153,6 +153,70 @@
   function arts(c) { $('canvas[data-art]', c).forEach(function (el) { scene(el, ART[el.dataset.art]); }); $('video.spinv', c).forEach(turntable); }
   arts(document);
 
+  /* ---------- home: the OpenBCI headset, drawn live. It turns by itself; dragging turns and tilts it. ---------- */
+  var H3 = null, VS = 'attribute vec3 p,n;uniform vec4 v;uniform vec2 s;varying vec3 N;vec3 eye(vec3 q){q=vec3(q.x*v.x-q.y*v.y,q.x*v.y+q.y*v.x,q.z);return vec3(q.x,q.z*v.z+q.y*v.w,q.y*v.z-q.z*v.w);}' +
+    'void main(){vec3 q=eye(p*163.835);q.y+=27.;N=eye(n);float w=1.+q.z/520.;gl_Position=vec4(q.x*s.x,q.y*s.y,q.z/400.*w,w);}',
+    FS = 'precision mediump float;varying vec3 N;uniform vec3 c;void main(){vec3 n=normalize(N);if(n.z>0.)n=-n;' +
+    'float d=max(dot(n,normalize(vec3(-.45,.75,-.6))),0.),e=max(dot(n,normalize(vec3(.8,.15,-.35))),0.),r=pow(max(dot(n,normalize(vec3(-.3,.55,-1.))),0.),28.),f=pow(1.+n.z,3.);' +
+    'gl_FragColor=vec4(c*(.55+.95*d)+vec3(1.,.31,.55)*e*.2+vec3(1.,.8,.62)*r*.5+vec3(.8,.73,.95)*f*.3,1.);}';
+  function headset(box) {
+    var cv = box.querySelector('canvas'), gl = null, draw = null, yaw = .8, tilt = .3, vy = 0, vt = 0, held = false, moved = 0, px = 0, py = 0, on = false, raf = 0, last = 0, link = box.closest('a');
+    function build(b) {
+      gl = cv.getContext('webgl', { antialias: true, alpha: true }); if (!gl) return;
+      var sh = function (t, x) { var q = gl.createShader(t); gl.shaderSource(q, x); gl.compileShader(q); gl.attachShader(pr, q); }, pr = gl.createProgram();
+      sh(gl.VERTEX_SHADER, VS); sh(gl.FRAGMENT_SHADER, FS); gl.bindAttribLocation(pr, 0, 'p'); gl.bindAttribLocation(pr, 1, 'n'); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+      gl.useProgram(pr); gl.enable(gl.DEPTH_TEST); gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1); gl.clearColor(0, 0, 0, 0);
+      var put = function (t, d) { var x = gl.createBuffer(); gl.bindBuffer(t, x); gl.bufferData(t, d, gl.STATIC_DRAW); return x; };
+      var n = new DataView(b).getUint32(0, true), o = 4 + n, A = gl.ARRAY_BUFFER, E = gl.ELEMENT_ARRAY_BUFFER;
+      var parts = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))).map(function (m) {
+        var at = o, P = { p: put(A, new Int16Array(b, o, m[1] * 4)), n: put(A, new Int8Array(b, o += m[1] * 8, m[1] * 4)), f: put(E, new Uint16Array(b, o += m[1] * 4, m[2])), k: m[2], c: m[0][0] === 'f' ? [.16, .1, .28] : m[0][0] === 'n' ? [.34, .18, .56] : [.86, .12, .4] };
+        o += m[2] * 2; o += (4 - (o - at) % 4) % 4; return P;
+      });
+      var U = {}; ['v', 's', 'c'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+      draw = function () {
+        var d = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d); if (!w || !h) return;
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.uniform4f(U.v, Math.cos(yaw), Math.sin(yaw), Math.cos(tilt), Math.sin(tilt)); gl.uniform2f(U.s, 2 / 300, 2 / 300 * w / h);
+        parts.forEach(function (P) {
+          gl.uniform3fv(U.c, P.c); gl.bindBuffer(A, P.p); gl.vertexAttribPointer(0, 3, gl.SHORT, true, 8, 0); gl.bindBuffer(A, P.n); gl.vertexAttribPointer(1, 3, gl.BYTE, true, 4, 0);
+          gl.bindBuffer(E, P.f); gl.drawElements(gl.TRIANGLES, P.k, gl.UNSIGNED_SHORT, 0);
+        });
+      };
+      draw(); box.classList.add('ready'); wake();
+    }
+    function step(t) {
+      raf = 0; var dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+      if (!held) {
+        var f = Math.exp(-dt * 3); vy *= f; vt *= f; if (still()) vy = vt = 0;
+        yaw += (vy + (still() ? 0 : .42)) * dt; tilt = clamp(tilt + vt * dt, -.35, 1.35);
+        if (!still()) tilt += (.3 - tilt) * (1 - Math.exp(-dt * .5));
+      }
+      draw(); if (on && !held && !still()) wake();
+    }
+    function wake() { if (draw && on && !raf) { raf = requestAnimationFrame(step); } }
+    function load() {
+      if (H3) return;
+      if (!window.DecompressionStream) return;
+      H3 = fetch('img/headset.bin.gz').then(function (r) { if (!r.ok) throw 0; return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(build).catch(function () {});
+    }
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) load(); }, { rootMargin: '600px 1200px' }).observe(box);
+    new IntersectionObserver(function (es) { on = es[0].isIntersecting; last = performance.now(); wake(); }).observe(cv);
+    vids.push({ el: cv, run: wake }); addEventListener('resize', wake);
+    cv.addEventListener('webglcontextlost', function () { draw = null; box.classList.remove('ready'); });
+    cv.addEventListener('pointerdown', function (e) { if (e.button || !draw) return; held = true; moved = 0; vy = vt = 0; px = e.clientX; py = e.clientY; last = e.timeStamp; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', function (e) {
+      if (!held) return; var k = 3.6 / cv.clientWidth, dx = (e.clientX - px) * k, dy = e.pointerType === 'touch' ? 0 : (e.clientY - py) * k, dt = Math.max(.008, (e.timeStamp - last) / 1000);
+      moved += Math.abs(e.clientX - px) + Math.abs(e.clientY - py); px = e.clientX; py = e.clientY; last = e.timeStamp;
+      yaw += dx; tilt = clamp(tilt + dy, -.35, 1.35); vy = mix(vy, clamp(dx / dt, -8, 8), .5); vt = mix(vt, clamp(dy / dt, -5, 5), .5); wake();
+    });
+    var up = function (e) { if (!held) return; held = false; if (e.timeStamp - last > 90) vy = vt = 0; last = performance.now(); wake(); };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    if (link) { link.addEventListener('dragstart', function (e) { e.preventDefault(); }); link.addEventListener('click', function (e) { if (moved > 8) e.preventDefault(); moved = 0; }); }
+  }
+  $('.rig').forEach(headset);
+
   /* ---------- home: project run ---------- */
   var run = document.querySelector('.run');
   if (run) {
