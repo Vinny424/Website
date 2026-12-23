@@ -150,6 +150,10 @@
     v.tabIndex = 0;
     v.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? .5 : e.key === 'ArrowLeft' ? -.5 : 0; if (!d) return; e.preventDefault(); v.pause(); if (!v.readyState) v.load(); var D = v.duration || 14; want = (v.currentTime + d + D) % D; seek(); });
   }
+  /* the Get Off My Lawn title drops in when it scrolls into view; without motion it just stands there */
+  var lio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) e.target.classList.remove('go'); else if (!still()) e.target.classList.add('go'); }); }, { threshold: .35 });
+  function lawns(c) { $('.lawnt', c).forEach(function (el) { el.classList.remove('go'); lio.observe(el); }); }
+  lawns();
   function arts(c) { $('canvas[data-art]', c).forEach(function (el) { scene(el, ART[el.dataset.art]); }); $('video.spinv', c).forEach(turntable); }
   arts(document);
 
@@ -258,7 +262,7 @@
       dlg.querySelector('.picbox').appendChild(li.querySelector('.pic').cloneNode(true));
       dlg.querySelector('h2').textContent = li.querySelector('h3 .t').textContent;
       var m = li.querySelector('.more').cloneNode(true); m.className = 'prose'; m.style.marginTop = '1.25rem'; dlg.querySelector('.body').appendChild(m);
-      dlg.querySelector('.close').onclick = shut; arts(dlg);
+      dlg.querySelector('.close').onclick = shut; arts(dlg); lawns(dlg);
     };
     var open = function (li, push) {
       from = li; var pic = li.querySelector('.pic'); pic.style.viewTransitionName = 'shot';
@@ -286,7 +290,7 @@
   var mb = document.querySelector('.motion'), label = function () { mb.textContent = paused ? 'Play animation' : 'Pause animation'; };
   if (mqStill.matches) mb.hidden = true;
   label();
-  mb.addEventListener('click', function () { paused = !paused; try { localStorage.setItem('motion', paused ? 'off' : 'on'); } catch (e) {} label(); scenes.forEach(function (s) { s.dirty = true; }); vids.forEach(function (o) { o.run(); }); if (run) { var y = mb.getBoundingClientRect().top; fit(); scrollBy(0, mb.getBoundingClientRect().top - y); } });
+  mb.addEventListener('click', function () { paused = !paused; try { localStorage.setItem('motion', paused ? 'off' : 'on'); } catch (e) {} label(); $('.lawnt').forEach(function (el) { el.classList.toggle('go', !paused); }); scenes.forEach(function (s) { s.dirty = true; }); vids.forEach(function (o) { o.run(); }); if (run) { var y = mb.getBoundingClientRect().top; fit(); scrollBy(0, mb.getBoundingClientRect().top - y); } });
   $('.year').forEach(function (y) { y.textContent = new Date().getFullYear(); });
   var onScroll = function () { setPhase(); mast.classList.toggle('solid', scrollY > 40); };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); mqDark.addEventListener('change', onScroll); onScroll();
